@@ -31,3 +31,35 @@ function displayFoods(items=foods){
 function calculateTotal(price,quantity){
     return price*quantity;
 }
+const calculateGST=function(amount){
+    return amount*gstRate/100;
+};
+
+const calculateDiscount=amount=>amount*discountRate/100;
+function addToCart(name,quantity){
+let item=cart.find(food=>food.name===name);
+if(item){
+    item.quantity+=quantity;
+}
+else{
+    let food=foods.find(food=>food.name===name);
+    cart.push({...food,quantity:quantity});
+}
+    updateCart();
+    document.getElementById("cartItems").dispatchEvent(new Event("itemAdded"));
+}
+function updateQuantity(name,change){
+    let item=cart.find(food=>food.name===name);
+    if(item){
+        item.quantity+=change;
+        if(item.quantity<=0){
+            removeItem(name);
+        return;
+    }
+}
+    updateCart();
+}
+function removeItem(name){
+    cart=cart.filter(food=>food.name!==name);
+    updateCart();
+}
