@@ -63,3 +63,75 @@ function removeItem(name){
     cart=cart.filter(food=>food.name!==name);
     updateCart();
 }
+function updateCart(){
+const cartItems=document.getElementById("cartItems");
+cartItems.innerHTML="";
+if(cart.length===0){
+cartItems.innerHTML='<tr><td colspan="5">Your cart is empty.</td></tr>';
+}
+cart.forEach(food=>{
+let subtotal=calculateTotal(food.price,food.quantity);
+let row=document.createElement("tr");
+row.innerHTML=`<td>${food.name}</td><td>₹${food.price}</td><td><button class="quantity-btn decrease">-</button>${food.quantity}<button class="quantity-btn increase">+</button></td><td>₹${subtotal}</td><td><button class="remove-btn">Remove</button></td>`;
+row.querySelector(".decrease").addEventListener("click",()=>updateQuantity(food.name,-1));
+row.querySelector(".increase").addEventListener("click",()=>updateQuantity(food.name,1));
+row.querySelector(".remove-btn").addEventListener("click",()=>removeItem(food.name));
+cartItems.appendChild(row);
+});
+let subtotal=cart.reduce((total,food)=>total+calculateTotal(food.price,food.quantity),0);
+let gst=calculateGST(subtotal);
+let discount=calculateDiscount(subtotal);
+let finalTotal=subtotal+gst-discount;
+document.getElementById("subtotal").innerHTML="₹"+subtotal.toFixed(2);
+document.getElementById("gst").innerHTML="₹"+gst.toFixed(2);
+document.getElementById("discount").innerHTML="₹"+discount.toFixed(2);
+document.getElementById("finalTotal").innerHTML="₹"+finalTotal.toFixed(2);
+}
+function clearCart(){
+cart=[];
+updateCart();
+document.getElementById("orderOutput").innerHTML="Cart cleared successfully!";
+}
+document.getElementById("searchFood").addEventListener("input",function(){
+let search=this.value.toLowerCase();
+let filtered=foods.filter(food=>food.name.toLowerCase().includes(search));
+displayFoods(filtered);
+});
+document.getElementById("searchFood").addEventListener("keyup",function(){
+console.log("Search:",this.value);
+});
+document.getElementById("cartItems").addEventListener("itemAdded",function(){
+console.log("Cart updated");
+});
+document.getElementById("orderBtn").addEventListener("click",function(){
+if(cart.length===0){
+alert("Please add food items to your cart!");
+return;
+}
+let customerName=prompt("Enter your name:");
+if(customerName===null||customerName.trim()===""){
+alert("Please enter your name!");
+return;
+}
+let result=confirm("Hello "+customerName+"! Do you want to place your order?");
+if(result){
+let total=document.getElementById("finalTotal").innerHTML;
+let orderId=Math.floor(1000+Math.random()*9000);
+document.getElementById("orderOutput").innerHTML="Order placed successfully!<br>Customer: "+customerName+"<br>Order ID: "+orderId+"<br>Final Amount: "+total;
+alert("Thank you "+customerName+"! Your order has been placed successfully!");
+document.dispatchEvent(new CustomEvent("orderPlaced",{detail:{orderId:orderId,status:"Success"}}));
+cart=[];
+updateCart();
+}else{
+document.getElementById("orderOutput").innerHTML="Order cancelled!";
+}
+});
+document.addEventListener("orderPlaced",function(event){
+console.log("Order ID:",event.detail.orderId);
+console.log("Status:",event.detail.status);
+});
+(function(){
+displayFoods();
+updateCart();
+console.log(canteenName+" Application Initialized");
+})();
