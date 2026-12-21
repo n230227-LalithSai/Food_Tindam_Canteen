@@ -6,14 +6,14 @@ even delivery is initially free on campus and with very minimal fees later
 students can utilize this opportunity
 
 # Techincal Stack
-Html
-CSS
-JS
+├──Html
+├──CSS
+├──JS
 
 # folder structure
-|-index.html
-|
-|--js/
-   |-script.js
-|--css/
-    |-style.css
+├──index.html
+├──
+├──js/
+├  ├─script.js
+├──css/
+├  ├─style.css
