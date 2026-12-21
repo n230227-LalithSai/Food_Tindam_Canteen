@@ -63,6 +63,7 @@ function removeItem(name){
     cart=cart.filter(food=>food.name!==name);
     updateCart();
 }
+
 function updateCart(){
 const cartItems=document.getElementById("cartItems");
 cartItems.innerHTML="";
@@ -78,6 +79,7 @@ row.querySelector(".increase").addEventListener("click",()=>updateQuantity(food.
 row.querySelector(".remove-btn").addEventListener("click",()=>removeItem(food.name));
 cartItems.appendChild(row);
 });
+
 let subtotal=cart.reduce((total,food)=>total+calculateTotal(food.price,food.quantity),0);
 let gst=calculateGST(subtotal);
 let discount=calculateDiscount(subtotal);
