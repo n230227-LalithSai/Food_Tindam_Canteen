@@ -1,0 +1,240 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#fffaf3;
+color:#333;
+}
+
+header{
+background:#252525;
+padding:18px 6%;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+nav h2{
+color:#ff9f43;
+}
+
+nav div{
+display:flex;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+
+nav a:hover{
+color:#ff9f43;
+}
+
+.hero{
+min-height:400px;
+background:linear-gradient(120deg,#2c1b12,#a44718);
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:20px;
+text-align:center;
+padding:30px;
+}
+
+.hero h1{
+font-size:45px;
+}
+
+.hero p{
+font-size:20px;
+}
+
+.btn,button{
+background:#ff8c32;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+text-decoration:none;
+}
+
+button:hover,.btn:hover{
+background:#e66d18;
+}
+
+section{
+padding:60px 7%;
+}
+
+section h2{
+text-align:center;
+color:#a44718;
+font-size:30px;
+margin-bottom:20px;
+}
+
+section>p{
+text-align:center;
+margin-bottom:25px;
+}
+
+#searchFood{
+display:block;
+margin:20px auto;
+padding:13px;
+width:100%;
+max-width:400px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+.food-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+.food-card{
+background:white;
+border-radius:12px;
+padding:25px;
+text-align:center;
+box-shadow:0 4px 15px #00000012;
+transition:0.3s;
+}
+
+.food-card:hover{
+transform:translateY(-7px);
+}
+
+.food-icon{
+font-size:55px;
+}
+
+.food-card h3{
+color:#a44718;
+margin:15px 0;
+}
+
+.food-card p{
+font-weight:bold;
+margin:15px;
+}
+
+.food-card button{
+width:100%;
+}
+
+.cart-container{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 4px 15px #00000012;
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:550px;
+}
+
+th,td{
+padding:14px;
+border-bottom:1px solid #eee;
+text-align:center;
+}
+
+th{
+background:#fff0dc;
+color:#a44718;
+}
+
+.quantity-btn{
+padding:6px 10px;
+margin:3px;
+}
+
+.remove-btn,.clear-btn{
+background:#d93636;
+}
+
+.bill{
+margin-top:25px;
+max-width:400px;
+margin-left:auto;
+line-height:2.2;
+}
+
+.bill p,.bill h3{
+display:flex;
+justify-content:space-between;
+}
+
+.bill h3{
+color:#a44718;
+}
+
+.bill button{
+margin-top:15px;
+}
+
+#orderOutput{
+text-align:center;
+margin-top:20px;
+line-height:2;
+color:#a44718;
+font-weight:bold;
+}
+
+footer{
+background:#252525;
+color:white;
+text-align:center;
+padding:30px;
+line-height:2;
+}
+
+footer h2{
+color:#ff9f43;
+}
+
+@media(max-width:768px){
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav div{
+gap:15px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero h1{
+font-size:32px;
+}
+
+section{
+padding:40px 5%;
+}
+}
