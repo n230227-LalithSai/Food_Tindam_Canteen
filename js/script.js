@@ -11,7 +11,7 @@ const typewriter=new Typewriter(document.querySelector("#typewriter"),{
 
 typewriter.typeString("Your Campus Canteen!").pauseFor(1500).deleteAll()
 .typeString("Your Favourite Food!").pauseFor(1500).deleteAll()
-.typeString("Fresh Food!Only today cook food").pauseFor(1500).deleteAll().start()
+.typeString("Fresh Food!Visit Again").pauseFor(1500).deleteAll().start()
 
 const foods=[
     {name:"Veg Fried Rice",price:80,icon:"🍚"},
@@ -111,15 +111,85 @@ function clearCart(){
     updateCart();
     document.getElementById("orderOutput").innerHTML="Cart cleared successfully!";
 }
-    document.getElementById("searchFood").addEventListener("input",function(){
+
+particlesJS("particles-js",{
+    particles:{
+        number:{
+            value:60,
+            density:{
+                enable:true,
+                value_area:800
+            }
+        },
+        color:{
+            value:"#ffcf8b"
+        },
+        shape:{
+            type:"circle"
+        },
+        opacity:{
+            value:0.5
+        },
+        size:{
+            value:3,
+            random:true
+        },
+        line_linked:{
+            enable:true,
+            distance:150,
+            color:"#ffffff",
+            opacity:0.3,
+            width:1
+        },
+        move:{
+            enable:true,
+            speed:2,
+            direction:"none",
+            random:false,
+            straight:false,
+            out_mode:"out"
+        }
+    },
+    interactivity:{
+        detect_on:"canvas",
+        events:{
+            onhover:{
+                enable:true,
+                mode:"grab"
+            },
+            onclick:{
+                enable:true,
+                mode:"push"
+            },
+
+            resize:true
+        },
+        modes:{
+            grab:{
+                distance:140,
+                line_linked:{
+                    opacity:0.8
+                }
+            },
+            push:{
+                particles_nb:4
+            }
+        }
+    },
+    retina_detect:true
+});
+
+document.getElementById("searchFood").addEventListener("input",function(){
     let search=this.value.toLowerCase();
     let filtered=foods.filter(food=>food.name.toLowerCase().includes(search));
     displayFoods(filtered);
 });
-    document.getElementById("searchFood").addEventListener("keyup",function(){
+
+document.getElementById("searchFood").addEventListener("keyup",function(){
     console.log("Search:",this.value);
 });
-    document.getElementById("cartItems").addEventListener("itemAdded",function(){
+
+document.getElementById("cartItems").addEventListener("itemAdded",function(){
     console.log("Cart updated");
 });
 
@@ -151,8 +221,8 @@ if(result){
 });
 
 document.addEventListener("orderPlaced",function(event){
-console.log("Order ID:",event.detail.orderId);
-console.log("Status:",event.detail.status);
+    console.log("Order ID:",event.detail.orderId);
+    console.log("Status:",event.detail.status);
 });
 
 (function(){
