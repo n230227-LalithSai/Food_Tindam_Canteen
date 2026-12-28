@@ -32,7 +32,12 @@ function displayFoods(items=foods){
     items.forEach(food=>{
         const card=document.createElement("div");
         card.className="food-card";
-        card.innerHTML=`<div class="food-icon">${food.icon}</div><h3>${food.name}</h3><p>₹${food.price}</p><button class="add-btn">Add to Cart</button>`;
+        card.innerHTML=`
+            <div class="food-icon">${food.icon}</div>
+            <h3>${food.name}</h3>
+            <p>₹${food.price}</p>
+            <button class="add-btn">Add to Cart</button>
+        `;
         card.querySelector(".add-btn").addEventListener("click",function(){
         addToCart(food.name,1);
     });
@@ -41,6 +46,11 @@ function displayFoods(items=foods){
     });
     menu.appendChild(card);
     });
+
+    VanillaTilt.init(
+        document.querySelectorAll(".food-card"),
+        {max:12,speed:400,glare:true,"max-glare":0.4,scale:1.03}
+    );
 }
 
 function calculateTotal(price,quantity){

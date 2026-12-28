@@ -114,16 +114,12 @@ margin-top:30px;
 }
 
 .food-card{
-background:white;
+background:#f5f10f;
 border-radius:12px;
 padding:25px;
 text-align:center;
 box-shadow:0 4px 15px #00000012;
 transition:0.3s;
-}
-
-.food-card:hover{
-transform:translateY(-7px);
 }
 
 .food-icon{
@@ -261,4 +257,14 @@ padding:40px 5%;
 .hero > *:not(#particles-js){
     position:relative;
     z-index:1;
+}
+
+.food-card{
+    transform-style:preserve-3d;
+    will-change:transform;
+    transition:box-shadow 0.3s ease;
+}
+
+.food-card:hover{
+    box-shadow:0 12px 25px #00000030;
 }
