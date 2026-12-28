@@ -21,7 +21,7 @@ const foods=[
     {name:"Fresh Juice",price:40,image:"images/Fresh_Juice.jpg"},
     {name:"Samantha Sambar",price:50,image:"images/sambar.jpg"},
     {name:"Balayya Babu Biryani",price:325,image:"images/Balayya_Biryani.jpg"},
-    {name:"Mahesh Babu Mutton Curry",price:200,image:"images/Mutton_curry.jpg"},
+    {name:"Mahesh Babu Mutton Curry",price:200,image:"images/Mutton_Curry.jpg"},
     {name:"Chiranjeevi Ration Rice",price:10,image:"images/Rice.jpg"},
     {name:"Nagarajuna Noodles",price:70,image:"images/Noodles.jpg"}
 ];
