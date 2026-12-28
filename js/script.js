@@ -14,16 +14,16 @@ typewriter.typeString("Your Campus Canteen!").pauseFor(1500).deleteAll()
 .typeString("Fresh Food!Visit Again").pauseFor(1500).deleteAll().start()
 
 const foods=[
-    {name:"Veg Fried Rice",price:80,icon:"🍚"},
-    {name:"Chicken Biryani",price:150,icon:"🐔"},
-    {name:"Masala Dosa",price:60,icon:"🥞"},
-    {name:"Sandwich",price:50,icon:"🥪"},
-    {name:"Fresh Juice",price:40,icon:"🧃"},
-    {name:"Samantha Sambar",price:50,icon:"🍲"},
-    {name:"Balayya Babu Biryani",price:325,icon:"🍗🍚"},
-    {name:"Mahesh Babu Mutton Curry",price:200,icon:"🥘🍗"},
-    {name:"Chiranjeevi Ration Rice",price:10,icon:"🍙"},
-    {name:"Nagarajuna Noodles",price:70,icon:"🍜"}
+    {name:"Veg Fried Rice",price:80,image:"images/veg-fried-rice.jpg"},
+    {name:"Chicken Biryani",price:150,image:"images/chicken-biryani.jpg"},
+    {name:"Masala Dosa",price:60,image:"images/Masala-Dosa.jpg"},
+    {name:"Sandwich",price:50,image:"images/Sandwich.jpg"},
+    {name:"Fresh Juice",price:40,image:"images/Fresh_Juice.jpg"},
+    {name:"Samantha Sambar",price:50,image:"images/sambar.jpg"},
+    {name:"Balayya Babu Biryani",price:325,image:"images/Balayya_Biryani.jpg"},
+    {name:"Mahesh Babu Mutton Curry",price:200,image:"images/Mutton_curry.jpg"},
+    {name:"Chiranjeevi Ration Rice",price:10,image:"images/Rice.jpg"},
+    {name:"Nagarajuna Noodles",price:70,image:"images/Noodles.jpg"}
 ];
 
 function displayFoods(items=foods){
@@ -33,7 +33,7 @@ function displayFoods(items=foods){
         const card=document.createElement("div");
         card.className="food-card";
         card.innerHTML=`
-            <div class="food-icon">${food.icon}</div>
+            <img src="${food.image}" alt="${food.name}" class="food-image">
             <h3>${food.name}</h3>
             <p>₹${food.price}</p>
             <button class="add-btn">Add to Cart</button>
