@@ -238,3 +238,10 @@ section{
 padding:40px 5%;
 }
 }
+
+.hero #typewriter{
+    font-size:20px;
+    color: #ffcf8b;
+    font-weight:bold;
+    min-height:25px;
+}
